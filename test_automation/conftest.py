@@ -30,7 +30,8 @@ def context(browser):
 @pytest.fixture(scope="function")
 def page(context, request):
     page = context.new_page()
-    base_url = os.getenv("BASE_URL", "https://vsp-panda.streamlit.app/")
+    base_url = os.getenv(
+        "BASE_URL", "https://volunteer-support.streamlit.app/")
     page.goto(base_url, wait_until="domcontentloaded")
     page.locator('iframe[title="streamlitApp"]').wait_for(
         state="visible", timeout=60000
