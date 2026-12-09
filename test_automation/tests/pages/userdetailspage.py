@@ -33,7 +33,7 @@ class UserDetailsPage:
             "stTextAreaRootElement").get_by_role("textbox", name=".")
 
         self.submit_req = self.frame.get_by_test_id(
-            "stBaseButton-secondary")
+            "stButton").get_by_test_id("stBaseButton-secondary")
 
         self.success_msg = self.frame.locator("text=Your request ID is")
 
@@ -175,7 +175,7 @@ class UserDetailsPage:
     def enter_req_reason(self, reason):
         self.req_reason.click()
         self.req_reason.fill(reason)
-        self.req_reason.press("Enter")
+     #   self.req_reason.press("Enter")
 
     def click_submit(self):
         self.submit_req.click()
