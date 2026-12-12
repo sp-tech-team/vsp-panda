@@ -75,7 +75,7 @@ class UserDetailsPage:
 
         elif (testdata['SubCategory'] is not None):
             self.select_subcategory(testdata['SubCategory'])
-            time.sleep(15)
+            time.sleep(5)
         else:
             pytest.skip(
                 "Sub category is not available. Skipping this scenario.")
@@ -122,7 +122,7 @@ class UserDetailsPage:
         self.page.keyboard.press("Enter")
 
     def select_subcategory(self, subcategory):
-        if subcategory in ["Arogya", "Meet Sahaya Team", "Karma Sadhana Support", "1 Day city visit", "Stay Extension"]:
+        if subcategory in ["Arogya", "Meet Sahaya Team", "Meet Karma Sadhana Team", "1 Day city visit", "Stay Extension"]:
             self.choose_option.wait_for(state="visible", timeout=30000)
             self.choose_option.click()
             self.choose_option.fill(subcategory)
@@ -165,6 +165,7 @@ class UserDetailsPage:
             self.to_date.click()
             self.to_date.clear()
             self.to_date.fill(self.final_date.strftime("%d/%m/%Y"))
+            time.sleep(5)
             self.to_date.press("Tab")
 
     def enter_coord_email(self, coordinatoremail):

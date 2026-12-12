@@ -133,20 +133,5 @@
         "ToDate": null,
         "CoordinatorEmail": null,
         "Reason": "#IGNORE Request : Test automation creating request for 1 day city visit"
-    },
-    "test_av_usrdtl_kssupport": {
-        "EmailId": "john@example.com",
-        "CountryCode": null,
-        "PhoneNumber": null,
-        "Name": "John Doe",
-        "VolunteerCategory": "Ashram Volunteer",
-        "DepartureDate": "Jan 02,2027",
-        "Category": "Karma Sadhana Support",
-        "SubCategory": "Karma Sadhana Support",
-        "ProgramDate": null,
-        "FromDate": null,
-        "ToDate": null,
-        "CoordinatorEmail": null,
-        "Reason": "#IGNORE Request : Test automation creating request for Karma Sadhana Support"
     }
 }
