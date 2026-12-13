@@ -49,3 +49,6 @@ urllib3==2.7.0
 uvicorn==0.52.1
 watchdog==6.0.0
 websockets==16.1.1
+psycopg2-binary>=2.9.10
+google-api-python-client
+google-auth-httplib2
