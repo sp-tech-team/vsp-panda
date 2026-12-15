@@ -905,8 +905,11 @@ def show_custom_date_fields(subcategory: SubCategory) -> None:
         # current departure date when it is today or later. Otherwise the field
         # keeps its usual default (today).
         default_from_date = get_extension_from_date_default(subcategory)
-        if default_from_date and default_from_date > max_date_value:
-            max_date_value = default_from_date
+        from_max_date_value = max_date_value
+        if default_from_date:
+            # The 90-day limit for an extension counts from the current departure date.
+            from_max_date_value = max(max_date_value, default_from_date)
+            max_date_value = default_from_date + timedelta(days=90)
 
         # Apply the default only when the context changes (subcategory switch or
         # leaving the extension form), so a date the user picks is not overwritten.
@@ -930,7 +933,7 @@ def show_custom_date_fields(subcategory: SubCategory) -> None:
                     key="from_date",
                     label_visibility="collapsed",
                     min_value=today,
-                    max_value=max_date_value,
+                    max_value=from_max_date_value,
                 )
 
         # Lower bound for To Date: From Date or today
