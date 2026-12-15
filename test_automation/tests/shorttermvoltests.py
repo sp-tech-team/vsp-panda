@@ -26,6 +26,7 @@ def test_stv_usrdtl(page, scenario_name):
     print(f"Scenario: {scenario}")
     print(f"Result is: {result}")
     assert result is not None
+
 # def test_stv_usrdtl_pgmvol_samyama(page, scenario_name):
 
 #     scenario = data["test_stv_usrdtl_pgmvol_samyama"]

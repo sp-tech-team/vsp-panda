@@ -52,6 +52,15 @@ class UserDetailsPage:
 
         # self.healthrelated = self.page.get_by_label("Yes")
 
+        self.stayarea = self.frame.get_by_placeholder("Select Stay Area")
+        self.floor_no = self.frame.get_by_placeholder("Select Floor Number")
+        self.maint_type = self.frame.get_by_placeholder("Select Accommodation")
+        self.room = self.frame.get_by_placeholder("Select Room")
+        self.other_details = self.frame.get_by_placeholder("Choose an option")
+        self.bunks = self.frame.get_by_placeholder("Select Bunk")
+        self.details = self.frame.get_by_placeholder(
+            "Provide details about the")
+
     def get_volunteer_category(self, volunteer_category):
         return self.frame.get_by_text(
             f"Volunteer Category: {volunteer_category}"
@@ -79,6 +88,47 @@ class UserDetailsPage:
         else:
             pytest.skip(
                 "Sub category is not available. Skipping this scenario.")
+
+        if (testdata['AccomDetails'] is not None and testdata['AccomDetails'] != None):
+            self.stayarea.wait_for(state="visible", timeout=30000)
+            self.stayarea.click()
+            self.stayarea.fill(testdata['AccomDetails']['StayArea'])
+            self.page.keyboard.press("Enter")
+
+            self.floor_no.wait_for(state="visible", timeout=30000)
+            self.floor_no.click()
+            self.floor_no.fill(testdata['AccomDetails']['FloorNo'])
+            self.page.keyboard.press("Enter")
+            time.sleep(5)
+
+            if (testdata['AccomDetails']['MaintenanceType'] is not None):
+                self.maint_type.wait_for(state="visible", timeout=30000)
+                self.maint_type.click()
+                self.maint_type.fill(
+                    testdata['AccomDetails']['MaintenanceType'])
+                self.page.keyboard.press("Enter")
+
+            self.room.wait_for(state="visible", timeout=30000)
+            self.room.click()
+            self.room.fill(testdata['AccomDetails']['Room'])
+            self.page.keyboard.press("Enter")
+            time.sleep(5)
+
+            if (testdata['AccomDetails']['OtherDetails'] is not None):
+                self.other_details.wait_for(state="visible", timeout=30000)
+                self.other_details.click()
+                self.other_details.fill(
+                    testdata['AccomDetails']['OtherDetails'])
+                self.page.keyboard.press("Enter")
+
+            self.bunks.wait_for(state="visible", timeout=30000)
+            self.bunks.click()
+            self.bunks.fill(testdata['AccomDetails']['Bunks'])
+            self.page.keyboard.press("Enter")
+
+            self.details.wait_for(state="visible", timeout=30000)
+            self.details.click()
+            self.details.fill(testdata['AccomDetails']['Details'])
 
         if (testdata["ProgramDate"] is not None):
 
@@ -176,7 +226,7 @@ class UserDetailsPage:
     def enter_req_reason(self, reason):
         self.req_reason.click()
         self.req_reason.fill(reason)
-     #   self.req_reason.press("Enter")
+        self.req_reason.press("Enter")
 
     def click_submit(self):
         self.submit_req.click()
