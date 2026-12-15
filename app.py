@@ -874,6 +874,21 @@ def show_program_dates_selection() -> None:
                     handle_exception(e, "app.py - show_program_dates_selection()")
 
 
+def get_extension_from_date_default(subcategory: SubCategory) -> date | None:
+    """Return the volunteer's current departure date as the default From Date
+    for a stay extension request, or None when the usual default applies."""
+    category = st.session_state.get("input_category")
+    volunteer = st.session_state.get("volunteer")
+    if not category or not volunteer or not subcategory.show_from_date_input:
+        return None
+    if category.category_id != utils.get_setting("StayExtensionCatIdFromTable"):
+        return None
+    departure_date = volunteer.departure_date
+    if departure_date and departure_date >= date.today():
+        return departure_date
+    return None
+
+
 def show_custom_date_fields(subcategory: SubCategory) -> None:
     """Render the from/to date fields, conditionally."""
     try:
@@ -885,6 +900,23 @@ def show_custom_date_fields(subcategory: SubCategory) -> None:
 
         today = date.today()
         max_date_value = today + timedelta(days=90)
+
+        # For stay extension requests, the From Date defaults to the volunteer's
+        # current departure date when it is today or later. Otherwise the field
+        # keeps its usual default (today).
+        default_from_date = get_extension_from_date_default(subcategory)
+        if default_from_date and default_from_date > max_date_value:
+            max_date_value = default_from_date
+
+        # Apply the default only when the context changes (subcategory switch or
+        # leaving the extension form), so a date the user picks is not overwritten.
+        if subcategory.show_from_date_input:
+            default_ctx = (subcategory.subcategory_id, default_from_date) if default_from_date else None
+            if default_ctx != st.session_state.get("from_date_default_ctx") and (
+                default_ctx or st.session_state.get("from_date_default_ctx")
+            ):
+                st.session_state["from_date"] = default_from_date or today
+            st.session_state["from_date_default_ctx"] = default_ctx
 
         with col1:
             if subcategory.show_from_date_input:
@@ -1687,6 +1719,7 @@ def clear_form_state():
         "input_date",
         "input_program_date",
         "from_date",
+        "from_date_default_ctx",
         "input_form_date",
         "to_date",
         "input_to_date",
