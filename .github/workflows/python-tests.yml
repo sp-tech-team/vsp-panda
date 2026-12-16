@@ -51,7 +51,12 @@ jobs:
     - name: Run tests with pytest
       working-directory: ./test_automation
       run: |
-        python -m pytest -v
+        python -m pytest -v \
+          tests/initialformtests.py \
+          tests/accomtests.py \
+          tests/ashramvoltests.py \
+          tests/longtermvoltests.py \
+          tests/shorttermvoltests.py
 
     - name: Upload failure screenshots
       if: failure()
